@@ -19,10 +19,6 @@ class InventoryPage {
     }
   }
 
-  async productNames() {
-    return this.page.locator('[data-test="inventory-item-name"]').allTextContents();
-  }
-
   async openCart() {
     await this.page.locator('[data-test="shopping-cart-link"]').click();
     await this.page.waitForURL(/cart\.html/);

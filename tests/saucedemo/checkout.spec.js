@@ -1,16 +1,11 @@
 const { test, expect } = require('@playwright/test');
-const { LoginPage } = require('../../pages/LoginPage');
-const { InventoryPage } = require('../../pages/InventoryPage');
 const { CartPage } = require('../../pages/CartPage');
 const { CheckoutPage } = require('../../pages/CheckoutPage');
-const { standardUser, products, customer } = require('../data/saucedemo');
+const { products, customer } = require('../data/saucedemo');
+const { openStandardUserInventory } = require('../helpers/saucedemo');
 
 async function startCheckout(page, selectedProducts) {
-  const loginPage = new LoginPage(page);
-  await loginPage.goto();
-  await loginPage.login(standardUser.username, standardUser.password);
-
-  const inventory = new InventoryPage(page);
+  const inventory = await openStandardUserInventory(page);
   await inventory.addProducts(selectedProducts);
   await inventory.openCart();
 

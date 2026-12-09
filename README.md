@@ -22,6 +22,7 @@ JavaScript (CommonJS), Node.js 22+, Playwright Test, Chromium, Firefox, WebKit, 
 ├── pages/                    # SauceDemo page objects
 ├── tests/
 │   ├── data/                 # Reusable demo test data
+│   ├── helpers/              # Shared SauceDemo setup
 │   ├── saucedemo/            # Login, cart, checkout
 │   ├── the-internet/         # Forms, dropdown, alerts, upload
 │   └── todomvc/              # Todo workflows
@@ -90,7 +91,7 @@ Screenshots and videos are retained on failure under `test-results/`; traces are
 
 ## Execution record
 
-The final full run completed on all three configured browser projects. Each project executed the same 26 independent cases.
+The final full run, including the code-review updates, completed on all three configured browser projects. Each project executed the same 26 independent cases.
 
 | Browser | Executed | Passed | Failed | Skipped |
 |---|---:|---:|---:|---:|
@@ -99,7 +100,7 @@ The final full run completed on all three configured browser projects. Each proj
 | WebKit | 26 | 26 | 0 | 0 |
 | **Total** | **78** | **78** | **0** | **0** |
 
-The built-in HTML report was generated at `playwright-report/` by the final run. It is a local generated artifact and is excluded from version control; CI uploads it with test results for each workflow run.
+The built-in HTML report was generated at `playwright-report/` by that run. No tests were retried. The report is a local generated artifact and is excluded from version control; CI uploads it with test results for each workflow run.
 
 ## Known limitations
 
