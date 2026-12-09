@@ -1,0 +1,1 @@
+Sample fixture used by the Playwright file upload test.
